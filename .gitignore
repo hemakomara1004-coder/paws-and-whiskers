@@ -1,0 +1,37 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*.log
+
+# Virtual Environment
+venv/
+env/
+.venv/
+
+# Django
+staticfiles/
+media/
+
+# MySQL Backups
+*.sql
+*.dump
+
+# React
+node_modules/
+dist/
+
+# Environment Secrets
+.env
+.env.*
+!.env.example
+secrets.json
+credentials.json
+
+# Editor
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

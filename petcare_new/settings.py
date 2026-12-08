@@ -46,7 +46,9 @@ INSTALLED_APPS = [
     'corsheaders',
     'user',
     'animal',
+    'breed',
 ]
+
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',

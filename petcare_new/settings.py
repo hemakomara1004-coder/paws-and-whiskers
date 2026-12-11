@@ -49,6 +49,7 @@ INSTALLED_APPS = [
     'breed',
     'doctor',
     'availability',
+    'service',
 ]
 
 

@@ -26,4 +26,5 @@ urlpatterns = [
     path('breed/', include('breed.urls')),
     path('doctor/', include('doctor.urls')),
     path('availability/', include('availability.urls')),
+    path('service/', include('service.urls')),
 ]

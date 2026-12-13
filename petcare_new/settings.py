@@ -50,6 +50,7 @@ INSTALLED_APPS = [
     'doctor',
     'availability',
     'service',
+    'appointment',
 ]
 
 

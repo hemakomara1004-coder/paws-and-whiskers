@@ -54,6 +54,7 @@ INSTALLED_APPS = [
     'medical',
     'notification',
     'clinic',
+    'adoption',
 ]
 
 

@@ -1,15 +1,17 @@
 import { useState } from "react";
 import axios from "axios";
 
-function Register() {
+function Register({ onLogin }) {
     const [formData, setFormData] = useState({
         username: "",
         email: "",
         phone: "",
-        password: ""
+        password: "",
+        confirmPassword: ""
     });
 
     const [message, setMessage] = useState("");
+    const [loading, setLoading] = useState(false);
 
     const handleChange = (e) => {
         setFormData({
@@ -20,26 +22,44 @@ function Register() {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        setMessage("");
+
+        if (formData.password !== formData.confirmPassword) {
+            setMessage("Passwords do not match.");
+            return;
+        }
+
+        setLoading(true);
 
         try {
             const response = await axios.post(
                 "http://127.0.0.1:8000/register/",
-                formData
+                {
+                    username: formData.username,
+                    email: formData.email,
+                    phone: formData.phone,
+                    password: formData.password
+                }
             );
 
-            setMessage(response.data.message);
+            setMessage(response.data.message || "Registration successful. Please login.");
 
             setFormData({
                 username: "",
                 email: "",
                 phone: "",
-                password: ""
+                password: "",
+                confirmPassword: ""
             });
 
         } catch (error) {
             setMessage(
-                JSON.stringify(error.response?.data || "Registration failed")
+                JSON.stringify(
+                    error.response?.data || error.message || "Registration failed"
+                )
             );
+        } finally {
+            setLoading(false);
         }
     };
 
@@ -84,10 +104,28 @@ function Register() {
                     required
                 />
 
-                <button type="submit">Register</button>
+                <input
+                    type="password"
+                    name="confirmPassword"
+                    placeholder="Confirm Password"
+                    value={formData.confirmPassword}
+                    onChange={handleChange}
+                    required
+                />
+
+                <button type="submit" disabled={loading}>
+                    {loading ? "Registering..." : "Register"}
+                </button>
             </form>
 
             <p>{message}</p>
+
+            <p>
+                Already have an account?
+                <button type="button" onClick={onLogin}>
+                    Login Here
+                </button>
+            </p>
         </div>
     );
 }

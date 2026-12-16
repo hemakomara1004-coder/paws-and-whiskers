@@ -17,7 +17,7 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path, include
 
-
+#create a list of urls for the project
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -32,4 +32,5 @@ urlpatterns = [
     path('notification/', include('notification.urls')),
     path('clinic/', include('clinic.urls')),
     path('adoption/', include('adoption.urls')),
+    path('transport/', include('transport.urls')),
 ]

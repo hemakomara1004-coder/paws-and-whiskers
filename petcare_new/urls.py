@@ -33,4 +33,5 @@ urlpatterns = [
     path('clinic/', include('clinic.urls')),
     path('adoption/', include('adoption.urls')),
     path('transport/', include('transport.urls')),
+    path('event/', include('event.urls')),
 ]
